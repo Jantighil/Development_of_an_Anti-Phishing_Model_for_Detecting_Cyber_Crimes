@@ -1,0 +1,212 @@
+{
+ "paper_reported": {
+  "accuracy": 0.965,
+  "precision": 0.952,
+  "recall": 0.978,
+  "f1": 0.965
+ },
+ "A_paper_protocol_with_duplicates": {
+  "n_total": 11055,
+  "n_train": 8844,
+  "n_test": 2211,
+  "correlation_dropped": [
+   "popUpWidnow"
+  ],
+  "top_target_correlation": {
+   "SSLfinal_State": 0.714,
+   "URL_of_Anchor": 0.694,
+   "web_traffic": 0.345,
+   "Prefix_Suffix": 0.345,
+   "having_Sub_Domain": 0.295,
+   "Request_URL": 0.251,
+   "Links_in_tags": 0.247,
+   "Domain_registeration_length": 0.225
+  },
+  "rfe_k": 29,
+  "rfe_cv_f1_by_k": {
+   "8": 0.9343291023340063,
+   "12": 0.9446071450420422,
+   "16": 0.960434111524578,
+   "20": 0.9625242571634398,
+   "29": 0.9648840619831354
+  },
+  "selected_features": [
+   "having_IP_Address",
+   "URL_Length",
+   "Shortining_Service",
+   "having_At_Symbol",
+   "double_slash_redirecting",
+   "Prefix_Suffix",
+   "having_Sub_Domain",
+   "SSLfinal_State",
+   "Domain_registeration_length",
+   "Favicon",
+   "port",
+   "HTTPS_token",
+   "Request_URL",
+   "URL_of_Anchor",
+   "Links_in_tags",
+   "SFH",
+   "Submitting_to_email",
+   "Abnormal_URL",
+   "Redirect",
+   "on_mouseover",
+   "RightClick",
+   "Iframe",
+   "age_of_domain",
+   "DNSRecord",
+   "web_traffic",
+   "Page_Rank",
+   "Google_Index",
+   "Links_pointing_to_page",
+   "Statistical_report"
+  ],
+  "test": {
+   "accuracy": 0.9687924016282226,
+   "precision": 0.9662231320368475,
+   "recall": 0.963265306122449,
+   "f1": 0.9647419519672968,
+   "auc": 0.9963709610570468,
+   "fpr": 0.026807473598700244,
+   "fnr": 0.036734693877551024,
+   "tn": 1198,
+   "fp": 33,
+   "fn": 36,
+   "tp": 944,
+   "thr": 0.5,
+   "n": 2211
+  },
+  "cv5_f1_mean": 0.9580291019880139,
+  "cv5_f1_std": 0.0033276657800702276,
+  "baselines": {
+   "Random Forest alone": {
+    "accuracy": 0.9746720940750792,
+    "precision": 0.9772727272727273,
+    "recall": 0.9653061224489796,
+    "f1": 0.971252566735113,
+    "auc": 0.996195228700741,
+    "fpr": 0.017871649065800164,
+    "fnr": 0.03469387755102041,
+    "tn": 1209,
+    "fp": 22,
+    "fn": 34,
+    "tp": 946,
+    "thr": 0.5,
+    "n": 2211
+   },
+   "Gradient Boosting alone": {
+    "accuracy": 0.9561284486657621,
+    "precision": 0.9575129533678757,
+    "recall": 0.9428571428571428,
+    "f1": 0.9501285347043702,
+    "auc": 0.9926457666738506,
+    "fpr": 0.03330625507717303,
+    "fnr": 0.05714285714285714,
+    "tn": 1190,
+    "fp": 41,
+    "fn": 56,
+    "tp": 924,
+    "thr": 0.5,
+    "n": 2211
+   }
+  }
+ },
+ "B_deduplicated": {
+  "n_total": 5721,
+  "n_train": 4576,
+  "n_test": 1145,
+  "correlation_dropped": [
+   "popUpWidnow"
+  ],
+  "top_target_correlation": {
+   "SSLfinal_State": 0.713,
+   "URL_of_Anchor": 0.685,
+   "Prefix_Suffix": 0.388,
+   "having_Sub_Domain": 0.299,
+   "web_traffic": 0.291,
+   "SFH": 0.285,
+   "Links_in_tags": 0.251,
+   "Request_URL": 0.246
+  },
+  "rfe_k": 20,
+  "rfe_cv_f1_by_k": {
+   "8": 0.9425670274051999,
+   "12": 0.95132170524531,
+   "16": 0.9592658266519241,
+   "20": 0.9632186033042046,
+   "29": 0.9625975066063802
+  },
+  "selected_features": [
+   "having_IP_Address",
+   "URL_Length",
+   "Prefix_Suffix",
+   "having_Sub_Domain",
+   "SSLfinal_State",
+   "Domain_registeration_length",
+   "Favicon",
+   "HTTPS_token",
+   "Request_URL",
+   "URL_of_Anchor",
+   "Links_in_tags",
+   "SFH",
+   "Submitting_to_email",
+   "Redirect",
+   "age_of_domain",
+   "DNSRecord",
+   "web_traffic",
+   "Page_Rank",
+   "Google_Index",
+   "Links_pointing_to_page"
+  ],
+  "test": {
+   "accuracy": 0.9589519650655022,
+   "precision": 0.9705882352941176,
+   "recall": 0.949238578680203,
+   "f1": 0.9597946963216424,
+   "auc": 0.9926835749234914,
+   "fpr": 0.030685920577617327,
+   "fnr": 0.050761421319796954,
+   "tn": 537,
+   "fp": 17,
+   "fn": 30,
+   "tp": 561,
+   "thr": 0.5,
+   "n": 1145
+  },
+  "cv5_f1_mean": 0.959464494147122,
+  "cv5_f1_std": 0.0014802997187884687,
+  "baselines": {
+   "Random Forest alone": {
+    "accuracy": 0.9624454148471616,
+    "precision": 0.9740484429065744,
+    "recall": 0.9526226734348562,
+    "f1": 0.9632164242942686,
+    "auc": 0.9936853647064573,
+    "fpr": 0.02707581227436823,
+    "fnr": 0.047377326565143825,
+    "tn": 539,
+    "fp": 15,
+    "fn": 28,
+    "tp": 563,
+    "thr": 0.5,
+    "n": 1145
+   },
+   "Gradient Boosting alone": {
+    "accuracy": 0.9528384279475982,
+    "precision": 0.9605488850771869,
+    "recall": 0.9475465313028765,
+    "f1": 0.9540034071550255,
+    "auc": 0.9919811003805581,
+    "fpr": 0.04151624548736462,
+    "fnr": 0.05245346869712352,
+    "tn": 531,
+    "fp": 23,
+    "fn": 31,
+    "tp": 560,
+    "thr": 0.5,
+    "n": 1145
+   }
+  }
+ },
+ "duplicate_rows_in_dataset": 5270
+}

@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>PhishGuard settings</title><link rel="stylesheet" href="ui.css"></head>
+<body><div class="wrap"><h1>PhishGuard settings</h1>
+<div class="box"><h2>Server</h2><label for="backend">PhishGuard server address</label><input type="text" id="backend"><label for="token">Access token (only if you set EXT_TOKEN on the server)</label><input type="password" id="token">
+<div class="row"><button class="big primary" id="save">Save and test</button><span id="msg" class="sub"></span></div><p class="sub" id="remote"></p></div>
+<div class="box"><h2>Sites scanned for links and messages</h2><p class="sub">PhishGuard reads page content only on sites you enable here or from the toolbar popup. Quick add:</p><div id="quick"></div><div id="sites"></div></div>
+<div class="box"><h2>Trusted sites (never warned)</h2><div id="trusted"></div></div>
+<div class="box"><h2>Privacy</h2><ul><li>Links and message text from enabled sites are sent <b>only</b> to the server address above. By default that is your own computer (127.0.0.1); nothing goes to Anthropic or anyone else.</li>
+<li>The server analyses text in memory and does not store or log it. The extension keeps results in memory for about 10 minutes.</li><li>If you point this at a server run by someone else, your message text and links go to that server. Only do that if you trust it.</li>
+<li>Browsers cannot see other apps or encrypted network traffic. PhishGuard only sees what is displayed in tabs you enable, plus the addresses you navigate to.</li><li>Use it to protect yourself. Do not use it to read other people's private communications.</li></ul></div></div>
+<script src="../src/core.js"></script><script src="options.js"></script></body></html>

@@ -1,0 +1,11 @@
+const assert = require('assert'); const C = require(require('path').join(__dirname, '..', 'src', 'core.js'));
+assert.equal(C.registrable('mail.google.com'), 'google.com'); assert.equal(C.registrable('www.bbc.co.uk'), 'bbc.co.uk'); assert.equal(C.registrable('login.example.com.ng'), 'example.com.ng'); assert.equal(C.registrable('185.23.44.9'), '185.23.44.9');
+assert(C.isPrivateHost('192.168.0.5') && C.isPrivateHost('127.0.0.1') && C.isPrivateHost('localhost') && C.isPrivateHost('172.20.1.1') && !C.isPrivateHost('172.32.1.1') && !C.isPrivateHost('8.8.8.8') && !C.isPrivateHost('example.com'));
+const l = C.linksToCheck(['https://mail.google.com/a', 'https://evil.xyz/x#frag', 'https://evil.xyz/x#other', 'javascript:alert(1)', 'mailto:a@b.c', 'http://192.168.1.1/', 'https://trusted.org/p', '/relative', 'https://news.google.com/z'], 'https://mail.google.com/mail', ['trusted.org'], 25);
+assert.deepEqual(l, ['https://evil.xyz/x'], JSON.stringify(l));
+assert.equal(C.linksToCheck(Array.from({ length: 50 }, (_, i) => `https://s${i}.example.net/p`), 'https://a.com', [], 5).length, 5);
+assert.equal(C.actionFor({ verdict: 'PHISHING' }), 'modal'); assert.equal(C.actionFor({ verdict: 'SUSPICIOUS', flags: [] }), 'toast'); assert.equal(C.actionFor({ verdict: 'SUSPICIOUS', flags: ['x'] }), 'modal');
+assert.equal(C.actionFor({ verdict: 'SUSPICIOUS', tactics: ['a', 'b'] }), 'modal'); assert.equal(C.actionFor({ verdict: 'LIKELY LEGITIMATE' }), 'none'); assert.equal(C.actionFor(null), 'none');
+assert(C.isLocalBackend('http://127.0.0.1:8000') && C.isLocalBackend('http://localhost:9') && !C.isLocalBackend('https://phish.example.com'));
+const c = new C.TTLCache(50, 2); c.set('a', 1); c.set('b', 2); c.set('c', 3); assert.equal(c.get('a'), undefined); assert.equal(c.get('c'), 3);
+console.log('core tests passed');

@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "PhishGuard - Explainable Phishing Warnings",
+  "version": "1.0.0",
+  "description": "Warns you immediately about phishing links and messages on the sites you enable, and explains in detail why. Analysis runs on your own PhishGuard server.",
+  "minimum_chrome_version": "110",
+  "permissions": ["storage", "scripting", "webNavigation", "activeTab"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
+  "optional_host_permissions": ["*://*/*"],
+  "background": { "service_worker": "src/background.js" },
+  "action": { "default_title": "PhishGuard", "default_popup": "pages/popup.html", "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" } },
+  "options_page": "pages/options.html",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+}

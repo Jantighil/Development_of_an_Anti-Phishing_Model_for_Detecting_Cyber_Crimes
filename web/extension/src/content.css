@@ -1,0 +1,4 @@
+a[data-phishguard="block"]{outline:2px solid #b3261e!important;outline-offset:2px!important;background-color:rgba(179,38,30,.14)!important;cursor:not-allowed!important}
+a[data-phishguard="warn"]{outline:2px dashed #c98a00!important;outline-offset:2px!important}
+[data-phishguard-text="block"]{outline:2px solid #b3261e!important;outline-offset:3px!important;border-radius:4px}
+[data-phishguard-text="warn"]{outline:2px dashed #c98a00!important;outline-offset:3px!important;border-radius:4px}
